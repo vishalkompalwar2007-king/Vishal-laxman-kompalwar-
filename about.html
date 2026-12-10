@@ -31,11 +31,22 @@ footer{padding:26px 8%;border-top:1px solid #d6b46a22;display:flex;justify-conte
   .navlinks a, .links a { display:block !important; white-space:nowrap !important; font-size:clamp(7px, 2.35vw, 10px) !important; letter-spacing:0 !important; padding:4px 1px !important; }
 }
 
+
+/* Keep the five main links visible and retain the three-dot menu */
+nav, header nav{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.navlinks,.links{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(7px,1.8vw,22px)}
+.menu{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:32px;padding:0;border:1px solid #8b6b45;border-radius:7px;background:#15110d;color:var(--gold,#d6b46a);font-size:25px;line-height:1;cursor:pointer}
+.more-menu{display:none;position:absolute;right:4%;top:calc(100% + 8px);z-index:99;min-width:150px;padding:8px;background:#111;border:1px solid #8b6b45;border-radius:10px;box-shadow:0 12px 35px #000b}
+.more-menu.open{display:flex;flex-direction:column;gap:0}
+.more-menu a{display:block;padding:10px 12px;color:#eee2c6;font-size:11px;letter-spacing:1px;border-bottom:1px solid #ffffff12}
+.more-menu a:last-child{border-bottom:0}
+@media(max-width:760px){nav,header nav{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:5px!important;padding:11px 2.5%!important}.brand{font-size:clamp(8px,2.3vw,12px)!important;letter-spacing:.5px!important;white-space:nowrap}.navlinks,.links{display:flex!important;position:static!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-around!important;gap:0!important;padding:0!important;margin:0!important;overflow:visible!important}.navlinks a,.links a{white-space:nowrap!important;font-size:clamp(6px,1.9vw,9px)!important;letter-spacing:0!important;padding:4px 1px!important}.menu{flex:0 0 24px!important;width:24px!important;height:28px!important;font-size:22px!important}}
+
 </style>
 </head>
 <body>
 <div class="fog"></div><div class="grain"></div>
-<nav><a class="brand" href="index.html">RAJ<span>.</span>K</a><div class="links" id="links"><a href="index.html">HOME</a><a class="active" href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav>
+<nav><a class="brand" href="index.html">RAJ<span>.</span>K</a><div class="links" id="links"><a href="index.html">HOME</a><a class="active" href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="moreMenu">⋮</button><div class="more-menu" id="moreMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav>
 <main>
 <div class="reveal"><div class="kicker">01 / THE STORY BEHIND THE NAME</div><h1 class="heading">MORE THAN A <span>NAME.</span></h1><div class="line"></div><p class="intro">I’m Vishal Laxman Kompalwar — also known as Raj Kompalwar. A curious mind, a creative spirit, and someone who loves experiencing life.</p><p class="copy">I enjoy exploring ideas, learning new skills, meeting people, and discovering places I have never seen before. Whether I am behind a camera, experimenting with an edit, or trying something new, I believe every experience has something to teach.</p></div>
 <div class="grid">
@@ -59,6 +70,9 @@ footer{padding:26px 8%;border-top:1px solid #d6b46a22;display:flex;justify-conte
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));document.getElementById('year').textContent=new Date().getFullYear();
 for(let i=0;i<15;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*9+'s';s.style.animationDuration=7+Math.random()*8+'s';document.body.appendChild(s)}
+</script>
+<script>
+const menuButton=document.querySelector('.menu');const moreMenu=document.querySelector('.more-menu');if(menuButton&&moreMenu){menuButton.addEventListener('click',()=>{const open=moreMenu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});document.addEventListener('click',e=>{if(!moreMenu.contains(e.target)&&!menuButton.contains(e.target)){moreMenu.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}});}
 </script>
 </body>
 </html>
