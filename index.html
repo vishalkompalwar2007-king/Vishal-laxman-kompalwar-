@@ -37,15 +37,56 @@ nav, header nav{position:relative;display:flex;align-items:center;gap:12px;flex-
 .more-menu a:last-child{border-bottom:0}
 @media(max-width:760px){nav,header nav{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:5px!important;padding:11px 2.5%!important}.brand{font-size:clamp(8px,2.3vw,12px)!important;letter-spacing:.5px!important;white-space:nowrap}.navlinks,.links{display:flex!important;position:static!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-around!important;gap:0!important;padding:0!important;margin:0!important;overflow:visible!important}.navlinks a,.links a{white-space:nowrap!important;font-size:clamp(6px,1.9vw,9px)!important;letter-spacing:0!important;padding:4px 1px!important}.menu{flex:0 0 24px!important;width:24px!important;height:28px!important;font-size:22px!important}}
 
+
+/* FINAL NAV FIX: five links stay on one line; the three-dot menu stays visible */
+.menu{display:inline-flex!important;align-items:center;justify-content:center;cursor:pointer;font-size:18px;line-height:1;min-width:30px;min-height:30px;flex:0 0 30px;position:relative;z-index:31}
+.more-menu{display:none;position:absolute;right:5%;top:calc(100% - 1px);z-index:40;min-width:155px;padding:10px;background:rgba(12,12,12,.98);border:1px solid rgba(214,180,106,.5);box-shadow:0 15px 40px #000b}
+.more-menu.open{display:flex!important;flex-direction:column;gap:12px}
+.more-menu a{display:block;padding:5px 8px;white-space:nowrap}
+@media(max-width:760px){
+ nav,header nav{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;padding:10px 3%!important;position:sticky!important;top:0!important}
+ nav .brand,nav .logo{order:0;flex:0 0 100%;text-align:center;margin:0 0 2px}
+ nav .navlinks,nav .links{order:1;display:flex!important;position:static!important;flex:1 1 0!important;width:auto!important;min-width:0!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:clamp(2px,1vw,7px)!important;padding:5px 0!important;margin:0!important;border:0!important;background:transparent!important;font-size:clamp(7px,2.15vw,10px)!important;letter-spacing:0!important;white-space:nowrap!important}
+ nav .navlinks a,nav .links a{display:block!important;white-space:nowrap!important;font-size:inherit!important;letter-spacing:inherit!important;flex:0 1 auto!important}
+ nav .menu{order:2;display:inline-flex!important;flex:0 0 27px!important;width:27px!important;min-width:27px!important;padding:3px!important;margin:0!important}
+ nav .more-menu{position:absolute!important;right:3%!important;top:100%!important}
+}
+
+
+/* GHOST WORLD CINEMATIC ATMOSPHERE */
+.ghost-atmosphere{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;isolation:isolate}
+.fog-bank{position:absolute;left:-35%;width:170%;height:30vh;min-height:170px;filter:blur(24px);opacity:.18;background:radial-gradient(ellipse at 20% 50%,rgba(190,195,198,.30),transparent 48%),radial-gradient(ellipse at 65% 50%,rgba(115,125,132,.26),transparent 55%);mix-blend-mode:screen;animation:fogDrift 32s linear infinite}
+.fog-one{bottom:2%;animation-duration:38s}.fog-two{bottom:22%;opacity:.12;animation-duration:52s;animation-direction:reverse}.fog-three{top:8%;opacity:.09;animation-duration:64s}
+@keyframes fogDrift{0%{transform:translateX(-18%) scaleY(.85)}50%{transform:translateX(18%) scaleY(1.15)}100%{transform:translateX(-18%) scaleY(.85)}}
+.specter{position:absolute;width:clamp(42px,7vw,92px);height:clamp(66px,10vw,138px);opacity:0;filter:blur(1.2px) drop-shadow(0 0 18px rgba(190,205,215,.45));background:radial-gradient(ellipse at 50% 24%,rgba(225,232,235,.58) 0 23%,transparent 25%),radial-gradient(ellipse at 50% 73%,rgba(185,196,202,.38) 0 34%,transparent 36%);animation:ghostFlight 23s ease-in-out infinite}
+.specter:before{content:"";position:absolute;left:20%;right:20%;top:35%;height:58%;background:linear-gradient(180deg,rgba(205,214,220,.38),rgba(150,164,174,.12) 75%,transparent);border-radius:48% 48% 15% 15%;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,58% 82%,38% 100%,18% 82%,0 100%)}
+.specter:after{content:"";position:absolute;top:20%;left:36%;width:7px;height:7px;border-radius:50%;background:rgba(255,30,30,.72);box-shadow:14px 0 0 rgba(255,30,30,.72),0 0 12px red,14px 0 12px red}
+.specter-one{top:24%;left:-12%;animation-delay:1s}.specter-two{top:57%;left:-18%;transform:scale(.72);animation-duration:31s;animation-delay:9s}.specter-three{top:12%;left:-15%;transform:scale(.55);animation-duration:27s;animation-delay:16s}
+@keyframes ghostFlight{0%{opacity:0;transform:translate(-10vw,12vh) scale(.7)}12%{opacity:.23}42%{opacity:.13;transform:translate(48vw,-8vh) scale(1)}72%{opacity:.25}100%{opacity:0;transform:translate(125vw,15vh) scale(.65)}}
+.red-mist{position:absolute;inset:0;background:radial-gradient(ellipse at 8% 78%,rgba(120,0,0,.10),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(130,0,0,.08),transparent 28%);animation:mistPulse 8s ease-in-out infinite alternate}
+@keyframes mistPulse{from{opacity:.35}to{opacity:1}}
+body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 22%,rgba(0,0,0,.12));animation:darkPulse 11s infinite}
+@keyframes darkPulse{0%,92%,100%{opacity:.2}94%{opacity:.65}96%{opacity:.12}}
+nav{position:sticky!important;top:0!important;z-index:50!important;display:flex!important;align-items:center!important}
+nav .navlinks{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:center!important;gap:clamp(5px,1.8vw,22px)!important;overflow:visible!important}
+nav .navlinks a{white-space:nowrap!important;flex:0 0 auto!important;font-size:clamp(8px,2.2vw,13px)!important;letter-spacing:clamp(.2px,.35vw,1.5px)!important}
+nav .menu{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:sticky!important;right:0!important;z-index:55!important;flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:34px!important;align-items:center!important;justify-content:center!important;border:1px solid rgba(214,180,106,.55)!important;border-radius:8px!important;background:rgba(12,10,10,.94)!important;color:#f4dfaa!important;font-size:23px!important;line-height:1!important;cursor:pointer!important}
+nav .more-menu{z-index:60!important}
+body>*:not(.ghost-atmosphere):not(nav){position:relative;z-index:3}
+@media(max-width:520px){nav{gap:5px!important;padding-left:9px!important;padding-right:9px!important}nav .brand{font-size:clamp(12px,3.1vw,17px)!important;white-space:nowrap!important;flex:0 0 auto!important}nav .navlinks{gap:clamp(3px,1.2vw,7px)!important}nav .navlinks a{font-size:clamp(7px,1.9vw,10px)!important;letter-spacing:0!important}nav .menu{flex-basis:25px!important;width:25px!important;min-width:25px!important;height:30px!important;font-size:21px!important}}
+@media(prefers-reduced-motion:reduce){.fog-bank,.specter,.red-mist,body:after{animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="ghost-atmosphere" aria-hidden="true"><div class="fog-bank fog-one"></div><div class="fog-bank fog-two"></div><div class="fog-bank fog-three"></div><div class="specter specter-one"></div><div class="specter specter-two"></div><div class="specter specter-three"></div><div class="red-mist"></div></div>
+
 <div class="grain"></div>
 <nav><a class="brand" href="#home">RAJ<span>.</span>K</a><div class="navlinks" id="navlinks"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="moreMenu">⋮</button><div class="more-menu" id="moreMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav>
 <main>
 <header class="hero" id="home">
 <div class="hero-copy reveal"><div class="eyebrow">WELCOME TO MY WORLD ✦</div><h1>VISHAL LAXMAN <span>KOMPALWAR</span></h1><div class="aka">AKA RAJ KOMPALWAR</div><div class="goldline"></div><p class="tagline">Creator at heart. Performer by passion. Explorer by nature. I believe every moment holds a story worth living.</p><div class="actions"><a class="btn primary" href="#about">DISCOVER MY STORY ↗</a><a class="btn" href="#contact">GET IN TOUCH</a></div></div>
-<div class="portrait-wrap reveal"><div class="orbit"></div><div class="portrait"><div class="portrait-inner"><div class="monogram">RK</div><small>YOUR PHOTO GOES HERE</small><small style="margin-top:12px">CREATIVE • FEARLESS • CURIOUS</small></div></div></div>
+<div class="portrait-wrap reveal"><div class="orbit"></div><div class="portrait"><div class="portrait-inner"><img src="raj-photo.jpg" alt="Vishal Laxman Kompalwar, also known as Raj Kompalwar" style="width:100%;height:100%;display:block;object-fit:cover;object-position:center center"></div></div></div>
 <div class="scrollhint">SCROLL TO EXPLORE ↓</div>
 </header>
 <section class="content" id="about"><div class="reveal"><div class="section-kicker">01 / A LITTLE ABOUT ME</div><h2 class="section-title">The Person Behind <span>The Passion.</span></h2></div><div class="about-grid"><div class="reveal"><p class="lead">“Life is an adventure. Create your moments, chase experiences, and make every day count.”</p><p class="bodycopy">I’m Vishal Laxman Kompalwar, also known as Raj Kompalwar. I’m a curious and creative person with a passion for filmmaking, acting, editing, and discovering new experiences. I enjoy learning by doing, meeting new people, and turning ideas into something memorable.</p></div><div class="info-card reveal"><div class="info-row"><span>FULL NAME</span><span>Vishal Laxman Kompalwar</span></div><div class="info-row"><span>ALSO KNOWN AS</span><span>Raj Kompalwar</span></div><div class="info-row"><span>EDUCATION</span><span>B.Sc. — Second Year</span></div><div class="info-row"><span>LOCATION</span><span>Nanded, Maharashtra, India</span></div><div class="info-row"><span>CREATIVE FOCUS</span><span>Film • Acting • Editing</span></div></div></div></section>
