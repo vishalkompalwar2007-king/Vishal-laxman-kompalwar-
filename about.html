@@ -1,1 +1,74 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | Raj Kompalwar</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:#eee;
+ font-family:Arial,sans-serif;text-align:center;
+ overflow-x:hidden;
+}
+header{padding:25px;background:#101010;border-bottom:1px solid #8c1717}
+nav a{color:#e5c16a;text-decoration:none;margin:10px;display:inline-block}
+h1{color:#d8b15a;font-size:36px;text-shadow:0 0 18px #8b1717}
+main{max-width:750px;margin:50px auto;padding:25px}
+.card{
+ background:#151515;border:1px solid #552020;
+ border-radius:15px;padding:25px;margin:20px 0;
+ box-shadow:0 0 20px #260909;
+ animation:appear 1.5s ease;
+}
+p{line-height:1.8;color:#ccc}
+.glow{animation:glow 3s infinite alternate}
+.fog{
+ position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 20% 70%,#50101055,transparent 50%),
+ radial-gradient(ellipse at 80% 30%,#33333355,transparent 45%);
+ animation:fog 9s infinite alternate;
+}
+@keyframes fog{to{transform:scale(1.5) translateX(5%);opacity:.5}}
+@keyframes glow{to{text-shadow:0 0 25px red}}
+@keyframes appear{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+footer{padding:25px;color:#888}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+<header>
+<h2>👻 RAJ KOMPALWAR</h2>
+<nav>
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="projects.html">PROJECTS</a>
+<a href="gallery.html">GALLERY</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+</header>
+<main>
+<h1 class="glow">ABOUT ME</h1>
+<div class="card">
+<h2>Vishal Laxman Kompalwar</h2>
+<h3>AKA RAJ KOMPALWAR</h3>
+<p>Hello! I am Vishal Laxman Kompalwar, also known as Raj Kompalwar.</p>
+<p>I am a Bachelor of Science (B.Sc.) Second Year student from Nanded, Maharashtra, India.</p>
+</div>
+<div class="card">
+<h2>MY SKILLS</h2>
+<p>🎬 Video Editing</p>
+<p>🎭 Acting</p>
+<p>🎨 Colour Grading</p>
+</div>
+<div class="card">
+<h2>MY INTERESTS</h2>
+<p>Filmmaking • Gaming • Travelling • Swimming • Exploring New Places</p>
+<p>I love creativity, challenges and enjoying every moment of life.</p>
+</div>
+</main>
+<footer>© 2026 RAJ KOMPALWAR | GHOST WORLD</footer>
+</body>
+</html>
+
