@@ -1,1 +1,52 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Raj Kompalwar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:white;font-family:Arial;text-align:center}
+header{padding:20px;background:#111;border-bottom:1px solid #811919}
+nav a{color:#e5c16a;text-decoration:none;margin:9px;display:inline-block}
+h1{color:#d8b15a;text-shadow:0 0 20px red}
+main{max-width:900px;margin:40px auto;padding:20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.item{height:230px;border:1px solid #612020;border-radius:15px;background:linear-gradient(145deg,#241010,#080808);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 18px #350909;transition:.4s}
+.item:hover{transform:scale(1.04);box-shadow:0 0 30px #a00}
+.item span{font-size:45px}
+.item p{color:#d8b15a}
+.fog{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 80%,#6003,transparent 55%),radial-gradient(ellipse at 80% 20%,#3335,transparent 50%);animation:fog 8s infinite alternate}
+@keyframes fog{to{transform:scale(1.4) translateX(5%)}}
+footer{padding:25px;color:#888}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+<header>
+<h2>👻 RAJ KOMPALWAR</h2>
+<nav>
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="projects.html">PROJECTS</a>
+<a href="gallery.html">GALLERY</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+</header>
+<main>
+<h1>📸 MY GALLERY</h1>
+<p>A collection of my creative journey and memorable moments.</p>
+<div class="gallery">
+<div class="item"><span>👤</span><p>MY PORTRAIT</p></div>
+<div class="item"><span>🎬</span><p>FILMMAKING</p></div>
+<div class="item"><span>🎥</span><p>BEHIND THE SCENES</p></div>
+<div class="item"><span>🌑</span><p>HORROR WORLD</p></div>
+<div class="item"><span>🎨</span><p>COLOUR GRADING</p></div>
+<div class="item"><span>🌍</span><p>TRAVEL MOMENTS</p></div>
+</div>
+</main>
+<footer>© 2026 RAJ KOMPALWAR | GHOST WORLD</footer>
+</body>
+</html>
+
