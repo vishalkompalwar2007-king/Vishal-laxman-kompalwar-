@@ -40,4 +40,4 @@ input.addEventListener('input',render);input.addEventListener('keydown',e=>{if(e
  // If a video is added to a gallery detail page later, give it the same three-dot Copy/Download menu.
  document.querySelectorAll('video[data-download-src]').forEach(v=>{if(v.nextElementSibling?.classList.contains('media-menu-wrap'))return;const w=document.createElement('div');w.className='media-menu-wrap';w.innerHTML='<details class="media-menu"><summary aria-label="Video options">⋮</summary><div class="media-menu-panel"><button type="button" data-copy-media="'+v.dataset.downloadSrc+'">Copy</button><a href="'+v.dataset.downloadSrc+'" download>Download</a></div></details>';v.insertAdjacentElement('afterend',w)});
 })();
-</script></body></html>
+</script><p style="text-align:center;padding:18px"><a href="privacy.html">PRIVACY POLICY</a></p></body></html>
