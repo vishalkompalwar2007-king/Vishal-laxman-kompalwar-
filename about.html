@@ -75,7 +75,29 @@ nav, header nav{position:relative;display:flex;align-items:center;gap:12px;flex-
 /* Added horror atmosphere only: fog, drifting shadow figures and subtle blood marks */
 .hfx-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0!important} .hfx-fog{position:absolute;left:-25%;width:150%;height:42vh;filter:blur(28px);opacity:.18;background:radial-gradient(ellipse at 30% 50%,rgba(190,198,205,.55),transparent 58%),radial-gradient(ellipse at 72% 48%,rgba(120,125,138,.38),transparent 55%);animation:hfxFog 24s ease-in-out infinite alternate} .hfx-fog.one{top:12%}.hfx-fog.two{bottom:2%;opacity:.13;animation-duration:31s;animation-direction:alternate-reverse}.hfx-ghost{position:absolute;width:72px;height:142px;left:-100px;top:30%;opacity:0;filter:blur(2px);background:linear-gradient(180deg,rgba(5,5,8,.02),rgba(0,0,0,.66) 25%,rgba(0,0,0,.42));border-radius:48% 48% 25% 25%;box-shadow:0 0 35px 12px rgba(0,0,0,.16);animation:hfxGhost 22s linear infinite}.hfx-ghost:before{content:"";position:absolute;width:58px;height:58px;left:7px;top:-30px;border-radius:50%;background:rgba(0,0,0,.62);filter:blur(2px)}.hfx-ghost:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:28px;background:radial-gradient(ellipse at 20% 0,transparent 34%,rgba(0,0,0,.5) 38%,transparent 70%);filter:blur(5px)}.hfx-ghost.g2{top:62%;animation-delay:-11s;animation-duration:28s;transform:scale(.7)}.hfx-blood{position:fixed;pointer-events:none;z-index:0!important;width:90px;height:75px;opacity:0;background:radial-gradient(ellipse at 45% 45%,#6d0000 0 4%,transparent 7%),radial-gradient(ellipse at 60% 40%,#7b0505 0 10%,transparent 13%),radial-gradient(ellipse at 34% 63%,#560000 0 7%,transparent 10%),radial-gradient(ellipse at 72% 70%,#720000 0 3%,transparent 6%);filter:blur(.5px);animation:hfxBlood 5s ease-out forwards}.hfx-blood.b2{width:58px;height:54px;animation-delay:1.1s}@keyframes hfxFog{from{transform:translate3d(-8%,0,0) scale(.95)}to{transform:translate3d(10%,-12%,0) scale(1.12)}}@keyframes hfxGhost{0%{left:-12%;opacity:0;transform:translateY(0) scale(.9)}12%{opacity:.22}50%{transform:translateY(-24px) scale(1.02)}85%{opacity:.18}100%{left:112%;opacity:0;transform:translateY(18px) scale(.82)}}@keyframes hfxBlood{0%{opacity:0;transform:scale(.3) rotate(-12deg)}12%{opacity:.72;transform:scale(1) rotate(0)}72%{opacity:.45}100%{opacity:0;transform:scale(1.05) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.hfx-fog,.hfx-ghost,.hfx-blood{animation:none!important;display:none!important}}
 </style>
-</head>
+<style>
+/* Opening blood rain + subtle click splashes; isolated overlay, does not alter page layout */
+#horror-blood-layer{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
+.hb-drop{position:absolute;top:-35px;width:5px;height:var(--len,34px);border-radius:0 0 7px 7px;background:linear-gradient(180deg,#850008,#e00012 65%,#650006);box-shadow:0 0 7px #a00008;opacity:0;animation:hb-fall var(--dur,1.6s) linear var(--delay,0s) forwards}
+@keyframes hb-fall{0%{transform:translateY(-5vh) scaleY(.65);opacity:0}8%{opacity:.95}82%{opacity:.9}100%{transform:translateY(108vh) scaleY(1.2);opacity:0}}
+#hb-pool{position:absolute;left:0;right:0;bottom:-28px;height:0;background:radial-gradient(ellipse at 50% 0%,#c50010 0%,#7d0008 48%,#390006 100%);filter:drop-shadow(0 -4px 12px #790008);opacity:0;border-radius:48% 52% 0 0;animation:hb-pool-rise 12s ease-in forwards}
+@keyframes hb-pool-rise{0%{height:0;opacity:0}12%{opacity:.9}100%{height:clamp(28px,9vh,86px);opacity:.96}}
+.hb-click{position:absolute;width:7px;height:7px;border-radius:50%;background:#b9000d;box-shadow:0 0 8px #8c0008;animation:hb-click .85s ease-out forwards}
+@keyframes hb-click{0%{transform:scale(.3);opacity:.95}100%{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hb-drop,.hb-click,#hb-pool{animation-duration:.01ms!important}}
+</style>
+
+<style>
+/* Sudden cinematic ghost appearances */
+#ghost-jumpscare-layer{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
+.ghost-jumpscare{position:absolute;width:clamp(110px,28vw,250px);height:clamp(210px,56vw,430px);opacity:0;filter:blur(1px) drop-shadow(0 0 18px rgba(0,0,0,.9));transform:scale(.55);}
+.ghost-jumpscare:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 17%,rgba(2,2,4,.98) 0 13%,transparent 14%),radial-gradient(ellipse at 50% 52%,rgba(2,2,4,.96) 0 28%,transparent 29%),linear-gradient(180deg,transparent 25%,rgba(0,0,0,.94) 40%,rgba(0,0,0,.88) 78%,transparent 100%);border-radius:48% 48% 20% 20%;}
+.ghost-jumpscare:after{content:"";position:absolute;left:35%;top:16%;width:30%;height:8%;background:radial-gradient(ellipse at 25% 50%,#c8c2b8 0 12%,transparent 14%),radial-gradient(ellipse at 75% 50%,#c8c2b8 0 12%,transparent 14%);filter:blur(1px);}
+.ghost-jumpscare.show{animation:ghostPop .95s steps(2,end) forwards}
+@keyframes ghostPop{0%{opacity:0;transform:scale(.35) translateY(35px)}12%{opacity:.96;transform:scale(1.18) translateY(0)}28%{opacity:.88;transform:scale(1) translateY(-3px)}72%{opacity:.78}100%{opacity:0;transform:scale(1.08) translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.ghost-jumpscare.show{animation:none;opacity:0}}
+</style>
+\n</head>
 <body>
 <div class="fog"></div><div class="grain"></div>
 <nav><a class="brand" href="index.html">RAJ<span>.</span>K</a><div class="links" id="links"><a href="index.html">HOME</a><a class="active" href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="moreMenu">⋮</button><div class="more-menu" id="moreMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav>
@@ -122,5 +144,54 @@ const menuButton=document.querySelector('.menu');const moreMenu=document.querySe
 (()=>{const layer=document.createElement('div');layer.className='hfx-layer';layer.setAttribute('aria-hidden','true');layer.innerHTML='<div class="hfx-fog one"></div><div class="hfx-fog two"></div><div class="hfx-ghost"></div><div class="hfx-ghost g2"></div>';document.body.appendChild(layer);for(let i=0;i<2;i++){const b=document.createElement('i');b.className='hfx-blood'+(i?' b2':'');b.style.left=(i? '78%':'17%');b.style.top=(i?'24%':'68%');document.body.appendChild(b)}})();
 </script>
 
-</body>
+<script>
+(()=>{
+ if(document.getElementById('horror-blood-layer')) return;
+ const layer=document.createElement('div'); layer.id='horror-blood-layer';
+ const pool=document.createElement('div'); pool.id='hb-pool'; layer.appendChild(pool); document.body.appendChild(layer);
+ // Heavy opening shower for ten seconds, then a pooled stain remains along the bottom.
+ const start=Date.now(), duration=12000;
+ function drop(){
+   const d=document.createElement('i'); d.className='hb-drop';
+   d.style.left=(Math.random()*100)+'%'; d.style.setProperty('--len',(24+Math.random()*54)+'px');
+   d.style.setProperty('--dur',(1.05+Math.random()*1.5)+'s');
+   d.style.setProperty('--delay',(Math.random()*.35)+'s'); layer.appendChild(d);
+   setTimeout(()=>d.remove(),3300);
+ }
+ for(let i=0;i<135;i++) setTimeout(drop,Math.random()*duration);
+ const timer=setInterval(()=>{if(Date.now()-start>=duration)clearInterval(timer);else {drop();drop();}},115);
+ // A few small drops at the exact click point, never a large splash.
+ document.addEventListener('click',e=>{
+   for(let i=0;i<3;i++){
+     const s=document.createElement('i'); s.className='hb-click';
+     s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+     s.style.setProperty('--dx',((Math.random()-.5)*34)+'px');
+     s.style.setProperty('--dy',((Math.random()-.5)*30)+'px');
+     layer.appendChild(s); setTimeout(()=>s.remove(),950);
+   }
+ },{passive:true});
+})();
+</script>
+
+<script>
+(()=>{
+ if(document.getElementById('ghost-jumpscare-layer')) return;
+ const layer=document.createElement('div');layer.id='ghost-jumpscare-layer';layer.setAttribute('aria-hidden','true');
+ const ghost=document.createElement('div');ghost.className='ghost-jumpscare';layer.appendChild(ghost);document.body.appendChild(layer);
+ let timer;
+ function appear(){
+   ghost.classList.remove('show');
+   const spots=[{x:8,y:12},{x:68,y:8},{x:38,y:22},{x:4,y:42},{x:72,y:38},{x:42,y:48}];
+   const p=spots[Math.floor(Math.random()*spots.length)];
+   ghost.style.left=p.x+'%';ghost.style.top=p.y+'%';
+   ghost.style.transformOrigin='center';
+   void ghost.offsetWidth;ghost.classList.add('show');
+   setTimeout(()=>ghost.classList.remove('show'),1050);
+   timer=setTimeout(appear,6500+Math.random()*9500);
+ }
+ // First surprise after a short pause; later appearances are deliberately irregular.
+ timer=setTimeout(appear,4200+Math.random()*3800);
+})();
+</script>
+\n</body>
 </html>
