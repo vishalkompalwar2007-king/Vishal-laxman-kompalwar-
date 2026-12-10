@@ -20,13 +20,13 @@ main{max-width:1150px;margin:auto;padding:80px 8% 100px}.kicker{color:var(--gold
 .quote{margin:70px 0 0;text-align:center;font:600 clamp(27px,4vw,43px)/1.2 'Cormorant Garamond',serif;color:#e9dfc9}.quote span{color:var(--gold)}.cta{display:inline-block;margin-top:38px;padding:14px 22px;background:var(--gold);color:#111;font-size:11px;font-weight:700;letter-spacing:1.5px}
 footer{padding:26px 8%;border-top:1px solid #d6b46a22;display:flex;justify-content:space-between;gap:15px;color:#8f887b;font-size:11px;letter-spacing:1px}
 .reveal{opacity:0;transform:translateY(24px);transition:.8s}.reveal.show{opacity:1;transform:none}.spark{position:fixed;width:3px;height:3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px 3px #d6b46a66;pointer-events:none;z-index:1;animation:rise 9s linear infinite}@keyframes rise{from{transform:translateY(105vh);opacity:0}15%,80%{opacity:.7}to{transform:translateY(-10vh);opacity:0}}
-@media(max-width:760px){nav{padding:15px 6%}.menu{display:block}.links{display:none;position:absolute;top:58px;left:0;width:100%;padding:22px 7%;background:#0b0b0a;flex-direction:column;gap:20px;border-bottom:1px solid #6b532b}.links.open{display:flex}main{padding:65px 7% 80px}.grid{grid-template-columns:1fr}.fact{font-size:11px}footer{padding:24px 7%;flex-direction:column;text-align:center}}
+@media(max-width:760px){nav{padding:12px 5%;flex-wrap:wrap;gap:10px}.menu{display:none}.links{display:flex;position:static;width:100%;padding:8px 0 2px;background:transparent;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 16px;border:0;font-size:10px}main{padding:65px 7% 80px}.grid{grid-template-columns:1fr}.fact{font-size:11px}footer{padding:24px 7%;flex-direction:column;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="fog"></div><div class="grain"></div>
-<nav><a class="brand" href="index.html">RAJ<span>.</span>K</a><button class="menu" id="menu" aria-label="Open navigation">☰</button><div class="links" id="links"><a href="index.html">HOME</a><a class="active" href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav>
+<nav><a class="brand" href="index.html">RAJ<span>.</span>K</a><div class="links" id="links"><a href="index.html">HOME</a><a class="active" href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav>
 <main>
 <div class="reveal"><div class="kicker">01 / THE STORY BEHIND THE NAME</div><h1 class="heading">MORE THAN A <span>NAME.</span></h1><div class="line"></div><p class="intro">I’m Vishal Laxman Kompalwar — also known as Raj Kompalwar. A curious mind, a creative spirit, and someone who loves experiencing life.</p><p class="copy">I enjoy exploring ideas, learning new skills, meeting people, and discovering places I have never seen before. Whether I am behind a camera, experimenting with an edit, or trying something new, I believe every experience has something to teach.</p></div>
 <div class="grid">
@@ -47,7 +47,7 @@ footer{padding:26px 8%;border-top:1px solid #d6b46a22;display:flex;justify-conte
 </main>
 <footer><span>© <span id="year"></span> RAJ KOMPALWAR</span><span>MADE WITH PASSION ✦</span><span>CREATIVITY NEVER STOPS.</span></footer>
 <script>
-const menu=document.getElementById('menu'),links=document.getElementById('links');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));document.getElementById('year').textContent=new Date().getFullYear();
 for(let i=0;i<15;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*9+'s';s.style.animationDuration=7+Math.random()*8+'s';document.body.appendChild(s)}
 </script>
