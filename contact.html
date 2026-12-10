@@ -1,1 +1,97 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Raj Kompalwar</title>
+<meta name="description" content="Contact Vishal Laxman Kompalwar, also known as Raj Kompalwar, for creative projects and collaborations.">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ overflow-x:hidden;
+}
+header{
+ padding:20px;background:#111;
+ border-bottom:1px solid #811919;
+}
+nav a{
+ color:#e5c16a;text-decoration:none;
+ margin:9px;display:inline-block;
+}
+nav a:hover{color:white;text-shadow:0 0 12px red}
+h1{color:#d8b15a;text-shadow:0 0 20px red}
+main{max-width:700px;margin:55px auto;padding:20px}
+.card{
+ background:#151515;border:1px solid #612020;
+ border-radius:15px;padding:30px;margin:20px 0;
+ box-shadow:0 0 22px #350909;
+ animation:appear 1.5s ease;
+}
+p{color:#bbb;line-height:1.8}
+.email{
+ display:inline-block;background:#651313;color:white;
+ text-decoration:none;padding:15px 25px;
+ border-radius:8px;margin-top:15px;
+ transition:.3s;
+}
+.email:hover{
+ background:#a02020;box-shadow:0 0 25px red;
+ transform:scale(1.05);
+}
+.fog{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 80%,#6003,transparent 55%),
+ radial-gradient(ellipse at 80% 20%,#3335,transparent 50%);
+ animation:fog 8s infinite alternate;
+}
+@keyframes fog{
+ to{transform:scale(1.4) translateX(5%)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+footer{padding:25px;color:#888}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+
+<header>
+<h2>👻 RAJ KOMPALWAR</h2>
+<nav>
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="projects.html">PROJECTS</a>
+<a href="gallery.html">GALLERY</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+</header>
+
+<main>
+<h1>📩 CONTACT ME</h1>
+
+<div class="card">
+<h2>Let's Connect</h2>
+<p>Have a creative idea, filmmaking project or collaboration in mind?</p>
+<p>Feel free to contact me through email.</p>
+
+<a class="email"
+href="mailto:vishalkompalwar2007@gmail.com">
+✉ SEND EMAIL
+</a>
+
+<p>📧 vishalkompalwar2007@gmail.com</p>
+</div>
+</main>
+
+<footer>
+© 2026 RAJ KOMPALWAR | GHOST WORLD
+</footer>
+</body>
+</html>
+
