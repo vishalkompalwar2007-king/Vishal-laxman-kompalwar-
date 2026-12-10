@@ -1,52 +1,69 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08070b">
 <title>Gallery | Raj Kompalwar</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#050505;color:white;font-family:Arial;text-align:center}
-header{padding:20px;background:#111;border-bottom:1px solid #811919}
-nav a{color:#e5c16a;text-decoration:none;margin:9px;display:inline-block}
-h1{color:#d8b15a;text-shadow:0 0 20px red}
-main{max-width:900px;margin:40px auto;padding:20px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.item{height:230px;border:1px solid #612020;border-radius:15px;background:linear-gradient(145deg,#241010,#080808);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 18px #350909;transition:.4s}
-.item:hover{transform:scale(1.04);box-shadow:0 0 30px #a00}
-.item span{font-size:45px}
-.item p{color:#d8b15a}
-.fog{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 80%,#6003,transparent 55%),radial-gradient(ellipse at 80% 20%,#3335,transparent 50%);animation:fog 8s infinite alternate}
-@keyframes fog{to{transform:scale(1.4) translateX(5%)}}
-footer{padding:25px;color:#888}
+:root{--gold:#d9b56d;--bg:#08070b;--muted:#b9b2ad}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#24151b 0%,#0b090d 48%,#050507 100%);color:#f6f0e8;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff08 50%,transparent 65%);animation:shine 12s linear infinite;z-index:0}
+@keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+header{position:sticky;top:0;z-index:5;background:#08070be8;backdrop-filter:blur(14px);border-bottom:1px solid #d9b56d35}
+nav{max-width:1100px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:2px;color:var(--gold);text-decoration:none}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#eee4d9;text-decoration:none;font-size:13px;letter-spacing:1px}
+nav a:hover,nav a.active{color:var(--gold)}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:70px 22px 90px}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,82px);line-height:.98;margin:17px 0;color:#fff}
+h1 span{color:var(--gold)}
+.intro{max-width:650px;color:var(--muted);line-height:1.8;font-size:16px}
+.rule{width:90px;height:2px;background:var(--gold);margin:28px 0 42px;box-shadow:0 0 18px #d9b56d}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{position:relative;min-height:270px;border:1px solid #d9b56d35;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#241820,#0e0c11);box-shadow:0 12px 35px #0008;transition:.35s}
+.tile:hover{transform:translateY(-7px);border-color:var(--gold);box-shadow:0 18px 45px #000b,0 0 22px #d9b56d25}
+.tile img{width:100%;height:100%;min-height:270px;object-fit:cover;display:block;filter:saturate(.82) contrast(1.08);transition:.5s}
+.tile:hover img{transform:scale(1.05)}
+.tile .placeholder{height:270px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#d9b56d;background:radial-gradient(circle at 50% 40%,#50303a,#151017 68%);font-size:42px}
+.tile .placeholder small{font-size:12px;letter-spacing:3px;color:#eee0ce}
+.caption{position:absolute;left:0;right:0;bottom:0;padding:42px 20px 18px;background:linear-gradient(transparent,#050407ed)}
+.caption h2{font-size:17px;letter-spacing:1px;margin:0 0 6px}
+.caption p{font-size:12px;color:#d2c6ba;margin:0;line-height:1.5}
+.note{margin-top:35px;padding:22px;border:1px solid #d9b56d40;border-radius:12px;background:#ffffff06;color:#c9beb3;line-height:1.7}
+footer{text-align:center;padding:25px;color:#81766f;border-top:1px solid #d9b56d25;font-size:12px;letter-spacing:1px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}main{padding-top:52px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.tile,.tile img,.tile .placeholder{min-height:250px;height:250px}nav{justify-content:center}.links{justify-content:center}}
 </style>
 </head>
 <body>
-<div class="fog"></div>
-<header>
-<h2>👻 RAJ KOMPALWAR</h2>
-<nav>
-<a href="index.html">HOME</a>
-<a href="about.html">ABOUT</a>
-<a href="projects.html">PROJECTS</a>
-<a href="gallery.html">GALLERY</a>
-<a href="contact.html">CONTACT</a>
-</nav>
-</header>
-<main>
-<h1>📸 MY GALLERY</h1>
-<p>A collection of my creative journey and memorable moments.</p>
-<div class="gallery">
-<div class="item"><span>👤</span><p>MY PORTRAIT</p></div>
-<div class="item"><span>🎬</span><p>FILMMAKING</p></div>
-<div class="item"><span>🎥</span><p>BEHIND THE SCENES</p></div>
-<div class="item"><span>🌑</span><p>HORROR WORLD</p></div>
-<div class="item"><span>🎨</span><p>COLOUR GRADING</p></div>
-<div class="item"><span>🌍</span><p>TRAVEL MOMENTS</p></div>
+<header><nav>
+<a class="logo" href="index.html">RAJ KOMPALWAR</a>
+<div class="links">
+<a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a class="active" href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a>
 </div>
+</nav></header>
+<main>
+<div class="eyebrow">Frames • Stories • Creativity</div>
+<h1>THE <span>GALLERY</span></h1>
+<p class="intro">A visual space for my journey, creative experiments and cinematic interests. Every frame is a small part of a bigger story.</p>
+<div class="rule"></div>
+<section class="grid">
+<article class="tile">
+<img src="raj-photo.jpg" alt="Portrait of Raj Kompalwar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="placeholder" style="display:none">✦<small>ADD YOUR PORTRAIT</small></div>
+<div class="caption"><h2>ME • RAJ KOMPALWAR</h2><p>A glimpse into my creative journey.</p></div>
+</article>
+<article class="tile"><div class="placeholder">🎬<small>FILMMAKING</small></div><div class="caption"><h2>BEHIND THE CAMERA</h2><p>Ideas, shots and cinematic experiments.</p></div></article>
+<article class="tile"><div class="placeholder">👻<small>HORROR WORLD</small></div><div class="caption"><h2>HORROR STORIES</h2><p>Dark moods, suspense and atmosphere.</p></div></article>
+<article class="tile"><div class="placeholder">🎨<small>COLOUR & EDITING</small></div><div class="caption"><h2>VISUAL CRAFT</h2><p>Editing, colour grading and creative details.</p></div></article>
+<article class="tile"><div class="placeholder">🎭<small>PERFORMANCE</small></div><div class="caption"><h2>ACTING</h2><p>Expressions, characters and storytelling.</p></div></article>
+<article class="tile"><div class="placeholder">🌄<small>EXPLORATION</small></div><div class="caption"><h2>NEW PLACES</h2><p>Discovering locations and fresh inspiration.</p></div></article>
+</section>
+<div class="note"><strong style="color:#d9b56d">Gallery update:</strong> This page includes your portrait file <b>raj-photo.jpg</b>. The other tiles are creative categories; you can replace them with your own photos whenever you are ready.</div>
 </main>
-<footer>© 2026 RAJ KOMPALWAR | GHOST WORLD</footer>
-</body>
-</html>
-
+<footer>© 2026 VISHAL LAXMAN KOMPALWAR • AKA RAJ KOMPALWAR</footer>
+</body></html>
