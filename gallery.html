@@ -38,6 +38,15 @@ footer{text-align:center;padding:25px;color:#81766f;border-top:1px solid #d9b56d
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}main{padding-top:52px}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.tile,.tile img,.tile .placeholder{min-height:250px;height:250px}nav{justify-content:center}.links{justify-content:center}}
 @media(max-width:760px){header nav,nav{padding:12px 5%;gap:10px;justify-content:center;flex-wrap:wrap}.links{display:flex!important;position:static;width:100%;justify-content:center;flex-direction:row;flex-wrap:wrap;gap:10px 15px}.links a{font-size:10px;letter-spacing:1px}}
+
+/* MOBILE: keep all five navigation links on ONE line */
+@media (max-width: 760px) {
+  nav, header nav { display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; flex-wrap:nowrap !important; gap:9px !important; padding:12px 3% !important; }
+  .menu { display:none !important; }
+  .navlinks, .links { display:flex !important; position:static !important; width:100% !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center !important; justify-content:space-between !important; gap:0 !important; padding:7px 0 2px !important; margin:0 !important; overflow:visible !important; }
+  .navlinks a, .links a { display:block !important; white-space:nowrap !important; font-size:clamp(7px, 2.35vw, 10px) !important; letter-spacing:0 !important; padding:4px 1px !important; }
+}
+
 </style>
 </head>
 <body>
