@@ -17,9 +17,25 @@
 .media-menu{position:relative}.media-menu summary{list-style:none;cursor:pointer;width:38px;height:34px;display:grid;place-items:center;border:1px solid #d9b56d88;border-radius:18px;background:#111;color:#e5c77f;font-size:25px;line-height:1}.media-menu summary::-webkit-details-marker{display:none}
 .media-menu-panel{position:absolute;top:38px;left:50%;transform:translateX(-50%);min-width:130px;padding:6px;background:#101214;border:1px solid #d9b56d88;border-radius:10px;box-shadow:0 10px 30px #000b;display:grid;gap:2px}
 .media-menu-panel a,.media-menu-panel button{display:block;width:100%;padding:10px 12px;border:0;background:transparent;color:#f5eee5;text-align:left;text-decoration:none;font:13px Arial;cursor:pointer;border-radius:6px}.media-menu-panel a:hover,.media-menu-panel button:hover{background:#ffffff12;color:#e5c77f}
-</style></head><body><header><nav><a class="brand" href="index.html">RAJ KOMPALWAR</a><div class="links"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav></header><section class="site-tools" aria-label="Site tools"><div class="site-search-wrap"><span class="search-symbol">⌕</span><input id="siteSearch" type="search" placeholder="Search projects, gallery, pages..." autocomplete="off" aria-label="Search website"><div id="searchResults" class="search-results"></div></div><a class="profile-shortcut" href="profile.html" aria-label="Open profile">♙</a></section><main><div class="eyebrow">GALLERY • EXPLORATION</div><section class="detail-panel"><h1>NEW PLACES</h1><div style="font-size:76px;text-align:center;padding:55px 10px;color:#d9b56d">✦</div><p>Discovering locations and fresh inspiration.</p></section></main><script>
+</style>
+<style id="raj-card-menu-style">
+.media-stage{position:relative;display:block;width:100%;}
+.media-stage .photo-download{display:block;margin:0;}
+.media-stage .photo-download img{display:block;width:100%;height:auto;border-radius:12px;}
+.media-menu-wrap{position:absolute;top:12px;right:12px;margin:0;display:block;z-index:20;}
+.media-menu-panel{top:38px;right:0;left:auto;transform:none;min-width:145px;}
+.card-action-wrap{position:absolute;top:12px;right:12px;z-index:8;}
+.action-card{position:relative;}
+.action-card .media-menu-wrap{top:12px;right:12px;}
+.about-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:34px 0;}
+.about-extra-card{position:relative;padding:28px 24px;border:1px solid #d9b56d66;border-radius:16px;background:linear-gradient(145deg,#121719,#080b0d);min-height:175px;}
+.about-extra-card h2{color:#e5c77f;margin:0 0 12px;font-size:22px;}
+.about-extra-card p{color:#c8c0b7;line-height:1.8;margin:0;}
+@media print{.media-menu-wrap,.menu,.more-menu,.site-tools,.visitor-contact{display:none!important;}}
+</style>
+</head><body><header><nav><a class="brand" href="index.html">RAJ KOMPALWAR</a><div class="links"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">MY ASSET</a><a href="contact.html">CONTACT</a></div></nav></header><section class="site-tools" aria-label="Site tools"><div class="site-search-wrap"><span class="search-symbol">⌕</span><input id="siteSearch" type="search" placeholder="Search projects, gallery, pages..." autocomplete="off" aria-label="Search website"><div id="searchResults" class="search-results"></div></div><a class="profile-shortcut" href="profile.html" aria-label="Open profile">♙</a></section><main><div class="eyebrow">GALLERY • EXPLORATION</div><section class="detail-panel action-card" data-title="Gallery • 6"><div class="media-menu-wrap"><details class="media-menu"><summary aria-label="Gallery options">⋮</summary><div class="media-menu-panel"><button type="button" data-action="copy">Copy</button><a href="gallery-6.html" download="gallery-6.html">Download</a><button type="button" data-action="share">Share</button><button type="button" data-action="print">Print</button></div></details></div><h1>NEW PLACES</h1><div style="font-size:76px;text-align:center;padding:55px 10px;color:#d9b56d">✦</div><p>Discovering locations and fresh inspiration.</p></section></main><script>
 (()=>{const input=document.getElementById('siteSearch'),box=document.getElementById('searchResults');if(!input||!box)return;
-const pages=[['Home','index.html','Main page'],['About','about.html','About Raj'],['Projects','projects.html','All creative projects'],['Gallery','gallery.html','Photos and visual gallery'],['Contact','contact.html','Contact information'],['Profile','profile.html','View or edit profile'],
+const pages=[['Home','index.html','Main page'],['About','about.html','About Raj'],['Projects','projects.html','All creative projects'],['My Asset','gallery.html','Photos and visual gallery'],['Contact','contact.html','Contact information'],['Profile','profile.html','View or edit profile'],
 ['Horror Filmmaking','project-1.html','Project 01'],['Video Editing','project-2.html','Project 02'],['Colour Grading','project-3.html','Project 03'],['Acting & Performance','project-4.html','Project 04'],['Digital Creativity','project-5.html','Project 05'],['Gaming & Content Ideas','project-6.html','Project 06'],
 ['Raj Kompalwar Portrait','gallery-1.html','Gallery photo'],['Behind the Camera','gallery-2.html','Gallery category'],['Horror Stories','gallery-3.html','Gallery category'],['Visual Craft','gallery-4.html','Gallery category'],['Acting','gallery-5.html','Gallery category'],['New Places','gallery-6.html','Gallery category']];
 function render(){const q=input.value.trim().toLowerCase();if(!q){box.classList.remove('open');box.innerHTML='';return}const found=pages.filter(p=>(p[0]+' '+p[2]).toLowerCase().includes(q)).slice(0,8);box.innerHTML=found.length?found.map(p=>`<a href="${p[1]}">${p[0]}<small>${p[2]}</small></a>`).join(''):'<div class="no-results">No matching page found</div>';box.classList.add('open')}
@@ -40,4 +56,19 @@ input.addEventListener('input',render);input.addEventListener('keydown',e=>{if(e
  // If a video is added to a gallery detail page later, give it the same three-dot Copy/Download menu.
  document.querySelectorAll('video[data-download-src]').forEach(v=>{if(v.nextElementSibling?.classList.contains('media-menu-wrap'))return;const w=document.createElement('div');w.className='media-menu-wrap';w.innerHTML='<details class="media-menu"><summary aria-label="Video options">⋮</summary><div class="media-menu-panel"><button type="button" data-copy-media="'+v.dataset.downloadSrc+'">Copy</button><a href="'+v.dataset.downloadSrc+'" download>Download</a></div></details>';v.insertAdjacentElement('afterend',w)});
 })();
-</script></body></html>
+</script>
+<script id="raj-universal-actions">
+(()=>{
+ const getUrl=(el)=>{const media=el.closest('[data-media-url]');if(media)return new URL(media.dataset.mediaUrl,location.href).href;return location.href};
+ document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-action]');if(!b)return;
+  const action=b.dataset.action, card=b.closest('[data-media-url]')||b.closest('.action-card')||b.closest('.about-extra-card')||b.closest('.media-menu');
+  const url=card?.dataset.mediaUrl?new URL(card.dataset.mediaUrl,location.href).href:location.href;
+  const title=card?.dataset.title||document.title;
+  if(action==='copy'){try{await navigator.clipboard.writeText(url);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)}catch(_){prompt('Copy this link:',url)}}
+  if(action==='share'){if(navigator.share){try{await navigator.share({title,text:title,url})}catch(_){}}else{try{await navigator.clipboard.writeText(url);b.textContent='Link Copied';setTimeout(()=>b.textContent='Share',1300)}catch(_){prompt('Share this link:',url)}}}
+  if(action==='print'){window.print()}
+ });
+})();
+</script>
+</body></html>

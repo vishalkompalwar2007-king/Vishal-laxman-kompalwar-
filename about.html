@@ -109,10 +109,26 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .detail-wrap{max-width:900px;margin:50px auto 90px;padding:0 22px;position:relative;z-index:2}.detail-panel{padding:clamp(24px,5vw,52px);border:1px solid #d9b56d55;border-radius:20px;background:rgba(8,10,12,.82);box-shadow:0 18px 55px #0009}.detail-panel h1{font-size:clamp(34px,7vw,66px);line-height:1.05;color:#f8f0e4}.detail-panel p{color:#c9c0b7;line-height:1.9}.detail-back{display:inline-block;margin-top:20px;padding:11px 18px;border:1px solid #d9b56d88;border-radius:24px;color:#e8ca88;text-decoration:none}
 .profile-form{display:grid;gap:14px;margin-top:25px}.profile-form label{display:grid;gap:7px;color:#e7d9c7;font-size:12px;letter-spacing:.5px}.profile-form input,.profile-form textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #8e7449;background:#090c0e;color:#fff;font:inherit}.profile-form button{padding:13px 18px;border:1px solid #d9b56d;border-radius:24px;background:#d9b56d;color:#14100a;font-weight:bold;cursor:pointer}.profile-note{font-size:12px;color:#aaa;margin-top:12px}
 </style>
+
+<style id="raj-card-menu-style">
+.media-stage{position:relative;display:block;width:100%;}
+.media-stage .photo-download{display:block;margin:0;}
+.media-stage .photo-download img{display:block;width:100%;height:auto;border-radius:12px;}
+.media-menu-wrap{position:absolute;top:12px;right:12px;margin:0;display:block;z-index:20;}
+.media-menu-panel{top:38px;right:0;left:auto;transform:none;min-width:145px;}
+.card-action-wrap{position:absolute;top:12px;right:12px;z-index:8;}
+.action-card{position:relative;}
+.action-card .media-menu-wrap{top:12px;right:12px;}
+.about-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:34px 0;}
+.about-extra-card{position:relative;padding:28px 24px;border:1px solid #d9b56d66;border-radius:16px;background:linear-gradient(145deg,#121719,#080b0d);min-height:175px;}
+.about-extra-card h2{color:#e5c77f;margin:0 0 12px;font-size:22px;}
+.about-extra-card p{color:#c8c0b7;line-height:1.8;margin:0;}
+@media print{.media-menu-wrap,.menu,.more-menu,.site-tools,.visitor-contact{display:none!important;}}
+</style>
 </head>
 <body>
 <div class="fog"></div><div class="grain"></div>
-<nav><a class="brand" href="index.html">RAJ<span>.</span>K</a><div class="links" id="links"><a href="index.html">HOME</a><a class="active" href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="moreMenu">⋮</button><div class="more-menu" id="moreMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav>
+<nav><a class="brand" href="index.html">RAJ<span>.</span>K</a><div class="links" id="links"><a href="index.html">HOME</a><a class="active" href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">MY ASSET</a><a href="contact.html">CONTACT</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="moreMenu">⋮</button><div class="more-menu" id="moreMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">MY ASSET</a><a href="contact.html">CONTACT</a></div></nav>
 <section class="site-tools" aria-label="Site tools"><div class="site-search-wrap"><span class="search-symbol">⌕</span><input id="siteSearch" type="search" placeholder="Search projects, gallery, pages..." autocomplete="off" aria-label="Search website"><div id="searchResults" class="search-results"></div></div><a class="profile-shortcut" href="profile.html" aria-label="Open profile">♙</a></section>
 <main>
 <div class="reveal"><div class="kicker">01 / THE STORY BEHIND THE NAME</div><h1 class="heading">MORE THAN A <span>NAME.</span></h1><div class="line"></div><p class="intro">I’m Vishal Laxman Kompalwar — also known as Raj Kompalwar. A curious mind, a creative spirit, and someone who loves experiencing life.</p><p class="copy">I enjoy exploring ideas, learning new skills, meeting people, and discovering places I have never seen before. Whether I am behind a camera, experimenting with an edit, or trying something new, I believe every experience has something to teach.</p></div>
@@ -122,6 +138,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <article class="panel reveal"><h2>🤝 People & Connections</h2><p>I like making new friends, sharing stories, and learning from different people. I believe in keeping a positive attitude and enjoying good moments together.</p></article>
 <article class="panel reveal"><h2>⚡ My Mindset</h2><p>I like taking on challenges, stepping outside my comfort zone, and making the most of each day. I prefer positivity, peace, and meaningful experiences over unnecessary negativity.</p></article>
 </div>
+
+<section class="reveal"><div class="kicker">02 / WHAT'S NEXT</div><h2 class="heading">PLANNING &amp; <span>WORK.</span></h2><div class="line"></div><div class="about-extra-grid">
+<article class="about-extra-card action-card" data-title="Planning"><h2>📋 Planning</h2><p>Ideas, story concepts, shot lists and creative goals — organised step by step before turning them into projects.</p><div class="media-menu-wrap"><details class="media-menu"><summary aria-label="Planning options">⋮</summary><div class="media-menu-panel"><button type="button" data-action="copy">Copy</button><a href="about.html" download="About-Raj.html">Download</a><button type="button" data-action="share">Share</button><button type="button" data-action="print">Print</button></div></details></div></article>
+<article class="about-extra-card action-card" data-title="Work"><h2>🎬 Work</h2><p>Ongoing creative practice in filmmaking, acting, video editing, colour grading and digital projects. New work will be added as it develops.</p><div class="media-menu-wrap"><details class="media-menu"><summary aria-label="Work options">⋮</summary><div class="media-menu-panel"><button type="button" data-action="copy">Copy</button><a href="about.html" download="About-Raj.html">Download</a><button type="button" data-action="share">Share</button><button type="button" data-action="print">Print</button></div></details></div></article>
+</div></section>
 <div class="facts reveal">
 <div class="fact"><span>FULL NAME</span><span>Vishal Laxman Kompalwar</span></div>
 <div class="fact"><span>KNOWN AS</span><span>Raj Kompalwar</span></div>
@@ -179,7 +200,7 @@ const menuButton=document.querySelector('.menu');const moreMenu=document.querySe
 </script>
 \n<script>
 (()=>{const input=document.getElementById('siteSearch'),box=document.getElementById('searchResults');if(!input||!box)return;
-const pages=[['Home','index.html','Main page'],['About','about.html','About Raj'],['Projects','projects.html','All creative projects'],['Gallery','gallery.html','Photos and visual gallery'],['Contact','contact.html','Contact information'],['Profile','profile.html','View or edit profile'],
+const pages=[['Home','index.html','Main page'],['About','about.html','About Raj'],['Projects','projects.html','All creative projects'],['My Asset','gallery.html','Photos and visual gallery'],['Contact','contact.html','Contact information'],['Profile','profile.html','View or edit profile'],
 ['Horror Filmmaking','project-1.html','Project 01'],['Video Editing','project-2.html','Project 02'],['Colour Grading','project-3.html','Project 03'],['Acting & Performance','project-4.html','Project 04'],['Digital Creativity','project-5.html','Project 05'],['Gaming & Content Ideas','project-6.html','Project 06'],
 ['Raj Kompalwar Portrait','gallery-1.html','Gallery photo'],['Behind the Camera','gallery-2.html','Gallery category'],['Horror Stories','gallery-3.html','Gallery category'],['Visual Craft','gallery-4.html','Gallery category'],['Acting','gallery-5.html','Gallery category'],['New Places','gallery-6.html','Gallery category']];
 function render(){const q=input.value.trim().toLowerCase();if(!q){box.classList.remove('open');box.innerHTML='';return}const found=pages.filter(p=>(p[0]+' '+p[2]).toLowerCase().includes(q)).slice(0,8);box.innerHTML=found.length?found.map(p=>`<a href="${p[1]}">${p[0]}<small>${p[2]}</small></a>`).join(''):'<div class="no-results">No matching page found</div>';box.classList.add('open')}
@@ -192,5 +213,20 @@ input.addEventListener('input',render);input.addEventListener('keydown',e=>{if(e
 </style>
 <div class="visitor-contact"><details><summary>✉ CONTACT ME</summary><div class="vc-panel"><h3>Send a Message</h3><p>Your message will be sent to the website owner.</p><form action="https://formsubmit.co/vishalkompalwar2007@gmail.com" method="POST"><input type="hidden" name="_subject" value="New message from Raj Kompalwar website"><input type="hidden" name="_captcha" value="true"><input type="hidden" name="_template" value="table"><label for="vc-name">Your name</label><input id="vc-name" name="name" required maxlength="80" placeholder="Enter your name"><label for="vc-email">Your email</label><input id="vc-email" name="email" type="email" required maxlength="120" placeholder="Enter your email"><label for="vc-message">Message</label><textarea id="vc-message" name="message" required maxlength="3000" placeholder="Write your message..."></textarea><button type="submit">SEND MESSAGE</button></form><div class="vc-note">First-time setup: FormSubmit may send a confirmation email to the site owner's inbox.</div></div></details></div>
 
+
+<script id="raj-universal-actions">
+(()=>{
+ const getUrl=(el)=>{const media=el.closest('[data-media-url]');if(media)return new URL(media.dataset.mediaUrl,location.href).href;return location.href};
+ document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-action]');if(!b)return;
+  const action=b.dataset.action, card=b.closest('[data-media-url]')||b.closest('.action-card')||b.closest('.about-extra-card')||b.closest('.media-menu');
+  const url=card?.dataset.mediaUrl?new URL(card.dataset.mediaUrl,location.href).href:location.href;
+  const title=card?.dataset.title||document.title;
+  if(action==='copy'){try{await navigator.clipboard.writeText(url);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)}catch(_){prompt('Copy this link:',url)}}
+  if(action==='share'){if(navigator.share){try{await navigator.share({title,text:title,url})}catch(_){}}else{try{await navigator.clipboard.writeText(url);b.textContent='Link Copied';setTimeout(()=>b.textContent='Share',1300)}catch(_){prompt('Share this link:',url)}}}
+  if(action==='print'){window.print()}
+ });
+})();
+</script>
 </body>
 </html>

@@ -131,9 +131,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <header><nav>
 <a class="logo" href="index.html">RAJ KOMPALWAR</a>
 <div class="links">
-<a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a class="active" href="contact.html">CONTACT</a>
+<a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">MY ASSET</a><a class="active" href="contact.html">CONTACT</a>
 </div>
-<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="moreMenu">⋮</button><div class="more-menu" id="moreMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav></header>
+<button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="moreMenu">⋮</button><div class="more-menu" id="moreMenu"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html">PROJECTS</a><a href="gallery.html">MY ASSET</a><a href="contact.html">CONTACT</a></div></nav></header>
 <section class="site-tools" aria-label="Site tools"><div class="site-search-wrap"><span class="search-symbol">⌕</span><input id="siteSearch" type="search" placeholder="Search projects, gallery, pages..." autocomplete="off" aria-label="Search website"><div id="searchResults" class="search-results"></div></div><a class="profile-shortcut" href="profile.html" aria-label="Open profile">♙</a></section>
 <main>
 <div class="eyebrow">Let's connect • Start a conversation</div>
@@ -199,7 +199,7 @@ const menuButton=document.querySelector('.menu');const moreMenu=document.querySe
 </script>
 \n<script>
 (()=>{const input=document.getElementById('siteSearch'),box=document.getElementById('searchResults');if(!input||!box)return;
-const pages=[['Home','index.html','Main page'],['About','about.html','About Raj'],['Projects','projects.html','All creative projects'],['Gallery','gallery.html','Photos and visual gallery'],['Contact','contact.html','Contact information'],['Profile','profile.html','View or edit profile'],
+const pages=[['Home','index.html','Main page'],['About','about.html','About Raj'],['Projects','projects.html','All creative projects'],['My Asset','gallery.html','Photos and visual gallery'],['Contact','contact.html','Contact information'],['Profile','profile.html','View or edit profile'],
 ['Horror Filmmaking','project-1.html','Project 01'],['Video Editing','project-2.html','Project 02'],['Colour Grading','project-3.html','Project 03'],['Acting & Performance','project-4.html','Project 04'],['Digital Creativity','project-5.html','Project 05'],['Gaming & Content Ideas','project-6.html','Project 06'],
 ['Raj Kompalwar Portrait','gallery-1.html','Gallery photo'],['Behind the Camera','gallery-2.html','Gallery category'],['Horror Stories','gallery-3.html','Gallery category'],['Visual Craft','gallery-4.html','Gallery category'],['Acting','gallery-5.html','Gallery category'],['New Places','gallery-6.html','Gallery category']];
 function render(){const q=input.value.trim().toLowerCase();if(!q){box.classList.remove('open');box.innerHTML='';return}const found=pages.filter(p=>(p[0]+' '+p[2]).toLowerCase().includes(q)).slice(0,8);box.innerHTML=found.length?found.map(p=>`<a href="${p[1]}">${p[0]}<small>${p[2]}</small></a>`).join(''):'<div class="no-results">No matching page found</div>';box.classList.add('open')}
