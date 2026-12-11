@@ -132,7 +132,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p class="quote reveal">“Stay curious. Take the <span>risk.</span> Explore more. Enjoy every moment.”</p>
 <div style="text-align:center" class="reveal"><a class="cta" href="contact.html">LET’S CONNECT ↗</a></div>
 </main>
-<footer><span>© <span id="year"></span> RAJ KOMPALWAR</span><span>MADE WITH PASSION ✦</span><span>CREATIVITY NEVER STOPS.</span><a href="privacy.html" style="color:inherit;text-decoration:underline;margin-left:12px">PRIVACY POLICY</a></footer>
+<footer><span>© <span id="year"></span> RAJ KOMPALWAR</span><span>MADE WITH PASSION ✦</span><span>CREATIVITY NEVER STOPS.</span></footer>
 <script>
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));document.getElementById('year').textContent=new Date().getFullYear();
